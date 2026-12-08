@@ -460,13 +460,11 @@ void
 get_result(NMDetails *nm)
 {
 	const int msec_iteration = 500;
-	signal_dwmblocks();
 	get_state(nm);
 	for (int i = 0; i < (RELOAD_TIMEOUT_MSEC/msec_iteration) && !nm->terminate; i++) {
 		msleep(msec_iteration);
 		reload_client(nm);
 		g_main_loop_run(nm->loop);
-		signal_dwmblocks();
 		get_state(nm);
 	}
 

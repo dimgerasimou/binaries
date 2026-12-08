@@ -133,10 +133,3 @@ forkexecv(char *path, char *args[])
 		exit(EXIT_FAILURE);
 	}
 }
-
-void
-signal_dwmblocks()
-{
-	char *args[] = {"dwmblocks", "--update", "internet", NULL};
-	forkexecv("dwmblocks", args);
-}
